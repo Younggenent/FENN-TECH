@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: fann-tech-api
+    env: node
+    plan: free
+    region: oregon
+    rootDir: server
+    buildCommand: "npm ci"
+    startCommand: "node index.js"
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        value: change_this_to_a_strong_secret
+      - key: HERE_API_KEY
+        value: 7RPgDf7WHhyWOOmBLBHRHeVqnHo8sGhj-smNtatbcOk
+
+  - type: static
+    name: fann-tech-client
+    plan: free
+    rootDir: client
+    buildCommand: "npm ci && npm run build"
+    staticPublishPath: "dist"
+    envVars:
+      # After the API deploys, edit this to https://YOUR-API.onrender.com/api
+      - key: VITE_API_BASE
+        value: https://REPLACE-WITH-YOUR-API.onrender.com/api
